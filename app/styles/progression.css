@@ -1,0 +1,91 @@
+/* Styles communs (desktop, tablette, mobile) : barres de progression + info-bulle.
+   Les tailles suivent --text-size défini dans chaque feuille. */
+
+.sous-texte {
+    font-size: 0.65em;
+    opacity: 0.6;
+}
+
+.progressions {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--text-size) * 1.2);
+    margin: calc(var(--text-size) * 1.5) var(--box-case-margin-right-left) 0;
+    font-family: "Comfortaa", sans-serif;
+    font-weight: 700;
+    color: var(--bgc-text-color);
+}
+
+.progression-titre {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: calc(var(--text-size) * 1.1);
+    margin-bottom: 8px;
+}
+
+.progression-titre .coloredText {
+    font-size: 1.3em;
+    font-variant-numeric: tabular-nums;
+}
+
+.barre {
+    height: calc(var(--text-size) * 1.1);
+    border: 3px solid var(--bgc-border);
+    border-radius: 10px;
+    background-color: var(--bgc-principal);
+    box-shadow: 0px 0px 3px var(--bgc-border);
+    overflow: hidden;
+}
+
+.barre-remplie {
+    height: 100%;
+    width: 0%;
+    background-color: var(--bgc-text-color-data);
+    transition: width 1s linear;
+}
+
+.en-vacances .barre-remplie {
+    background-color: var(--bgc-checked);
+}
+
+.en-vacances .coloredText {
+    color: var(--bgc-checked);
+}
+
+.progression-detail {
+    margin: 6px 0 0;
+    font-size: calc(var(--text-size) * 0.8);
+    font-weight: 400;
+    opacity: 0.7;
+}
+
+/* Info-bulle au survol des cases */
+
+#bulle {
+    position: fixed;
+    z-index: 3;
+    pointer-events: none;
+    display: none;
+    flex-direction: column;
+    gap: 2px;
+    padding: 8px 12px;
+    border-radius: 10px;
+    background-color: var(--bgc-border);
+    color: var(--bgc-principal);
+    font-family: "Comfortaa", sans-serif;
+    font-size: 14px;
+    white-space: nowrap;
+    box-shadow: 0px 0px 10px var(--bgc-border);
+}
+
+#bulle.visible {
+    display: flex;
+}
+
+#bulle span {
+    font-size: 12px;
+    opacity: 0.75;
+}

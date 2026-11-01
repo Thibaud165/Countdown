@@ -9,6 +9,7 @@
         <link rel="stylesheet" href="./styles/desktop-style.css" media="screen and (min-width: 1025px)" />
         <link rel="stylesheet" href="./styles/tablet-style.css" media="screen and (min-width: 701px) and (max-width: 1124px)" />
         <link rel="stylesheet" href="./styles/mobile-style.css" media="screen and (max-width: 700px)" />
+        <link rel="stylesheet" href="./styles/progression.css" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
         <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@300..700&display=swap" rel="stylesheet" />
@@ -32,15 +33,34 @@
             </div>
 
             <h1 class="titre">Countdown</h1>
-            <h4>Fin des cours dans <span id="compteurJours" class="coloredText">0</span> jours.</h4>
-            <h4>Prochaine vacances dans <span id="compteurJoursVacance" class="coloredText">0</span> jours.</h4>
+            <h4>Plus que <span id="compteurJours" class="coloredText">0</span> jours avant l'été <span class="sous-texte">(sur <span id="compteurJoursTotal">0</span>)</span></h4>
+            <h4>Les vacances <span id="nomVacance"></span> commencent dans <span id="compteurJoursVacance" class="coloredText">0</span> jours</h4>
             <h4 id="timer" class="coloredText" style="display: none">00m : 00j : 00h : 00m : 00s</h4>
             <h4 id="timerDay" class="coloredText" style="display: block">00j : 00h : 00m : 00s</h4>
+
+            <div class="progressions">
+                <div class="progression">
+                    <div class="progression-titre">
+                        <span>Année scolaire accomplie à</span>
+                        <span id="pourcentAnnee" class="coloredText">0,000 %</span>
+                    </div>
+                    <div class="barre"><div id="barreAnnee" class="barre-remplie"></div></div>
+                </div>
+                <div class="progression" id="blocPeriode">
+                    <div class="progression-titre">
+                        <span id="labelPeriode"></span>
+                        <span id="pourcentPeriode" class="coloredText">0,000 %</span>
+                    </div>
+                    <div class="barre"><div id="barrePeriode" class="barre-remplie"></div></div>
+                    <p id="detailPeriode" class="progression-detail"></p>
+                </div>
+            </div>
 
             <div id="box-case"></div>
         </div>
         <script src="script/case.js" defer></script>
         <script src="script/menu.js" defer></script>
         <script src="script/timer.js" defer></script>
+        <script src="script/progression.js" defer></script>
     </body>
 </html>
