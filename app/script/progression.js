@@ -17,9 +17,11 @@ for (let [debut, finVac, nom] of vacances) {
 }
 periodes.push({ type: "cours", debut: debutCours, fin: fin, nom: "d'été" });
 
+// Partie entière en grand, décimales en plus petit (classe .decimales)
 function formatPourcent(p) {
     p = Math.min(100, Math.max(0, p));
-    return p.toLocaleString("fr-FR", { minimumFractionDigits: 3, maximumFractionDigits: 3 }) + " %";
+    let [entier, decimales] = p.toFixed(4).split(".");
+    return `${entier}<span class="decimales">,${decimales} %</span>`;
 }
 
 function formatDate(date) {
@@ -39,7 +41,7 @@ function updateProgression() {
 
     // Année entière
     let pAnnee = (now - depart) / (fin - depart) * 100;
-    pourcentAnnee.textContent = formatPourcent(pAnnee);
+    pourcentAnnee.innerHTML = formatPourcent(pAnnee);
     barreAnnee.style.width = Math.min(100, Math.max(0, pAnnee)) + "%";
 
     // Période en cours
@@ -53,7 +55,7 @@ function updateProgression() {
     }
 
     let p = (now - periode.debut) / (periode.fin - periode.debut) * 100;
-    pourcentPeriode.textContent = formatPourcent(p);
+    pourcentPeriode.innerHTML = formatPourcent(p);
     barrePeriode.style.width = p + "%";
     blocPeriode.classList.toggle("en-vacances", periode.type === "vacances");
 
