@@ -1,0 +1,100 @@
+@font-face{font-family:"Thibaud Sans";font-weight:400;font-style:normal;font-display:swap;src:url(polices/ThibaudSans-Regular.woff2) format("woff2")}
+@font-face{font-family:"Thibaud Sans";font-weight:600;font-style:normal;font-display:swap;src:url(polices/ThibaudSans-SemiBold.woff2) format("woff2")}
+@font-face{font-family:"Thibaud Sans";font-weight:700;font-style:normal;font-display:swap;src:url(polices/ThibaudSans-Bold.woff2) format("woff2")}
+
+/* thibaud.site : le socle commun à tous les sites. Ne pas modifier ici, surcharger dans le CSS du site. */
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  /* gris teintés de bleu (teinte 262), jamais de gris pur */
+  --fond:oklch(98.4% .003 262); --panneau:oklch(95.6% .006 262); --trait:oklch(90% .009 262);
+  --texte:oklch(21% .018 262); --doux:oklch(48% .018 262);
+  /* le point bleu : petits éléments seulement */
+  --point:#1F5EFF;
+  /* trois teintes d'illustration de même clarté, pour les grands aplats */
+  --ciel:oklch(92.5% .04 258); --sauge:oklch(92.5% .04 152); --sable:oklch(92.5% .04 84);
+  /* la teinte du site : chaque site choisit la sienne parmi les trois (ou une autre à 92.5% .04) */
+  --site:var(--ciel);
+  --pose:cubic-bezier(.2,0,0,1); --sortie:cubic-bezier(.3,0,.8,.15);
+  --r-s:8px; --r-m:12px; --r-l:16px;
+}
+/* mode sombre (13/12/2026) : mêmes gris bleutés, retournés. Plus c'est près, plus c'est clair.
+   Posé par theme.js (data-theme sur <html>), le même choix sur tous les sites et sur le compte. */
+:root{--champ:#fff;--sur-texte:#fff;--lien:var(--point)}
+:root[data-theme=dark]{
+  color-scheme:dark;
+  --fond:oklch(17% .012 262); --panneau:oklch(24% .015 262); --trait:oklch(32% .017 262);
+  --texte:oklch(95.5% .005 262); --doux:oklch(73% .016 262);
+  --ciel:oklch(31% .05 258); --sauge:oklch(31% .045 152); --sable:oklch(31% .045 84);
+  --champ:oklch(21% .014 262); --sur-texte:oklch(17% .012 262); --lien:#7EA0FF;
+}
+::view-transition-old(root),::view-transition-new(root){animation-duration:280ms;animation-timing-function:var(--pose)}
+.bascule *{transition:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:88px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--fond);color:var(--texte);font:400 16px/24px "Thibaud Sans",system-ui,sans-serif;font-kerning:normal;text-wrap:pretty;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+h1{font-size:88px;line-height:88px;font-weight:600;letter-spacing:-.035em}
+h2{font-size:28px;line-height:32px;font-weight:600;letter-spacing:-.015em}
+.lead{font-size:20px;line-height:28px;color:var(--doux);max-width:22em}
+.wrap{max-width:1104px;margin:0 auto;padding:0 24px}
+:focus-visible{outline:2px solid var(--point);outline-offset:2px}
+::selection{background:color-mix(in oklch,var(--point) 22%,transparent)}
+.num{font-variant-numeric:tabular-nums}
+
+/* icônes maison : grille 24, trait 2, bouts plats, un seul point bleu */
+.ic{width:24px;height:24px;flex:none;overflow:visible}
+.ic path{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter}
+.ic circle:not(.f):not(.pt),.ic rect:not(.f),.ic ellipse:not(.f){fill:none;stroke:currentColor;stroke-width:2}
+.ic .f{fill:currentColor;stroke:none}.ic .pt{fill:var(--point);stroke:none}
+
+/* en-tête : le même sur tous les sites. Logo centré sur PC, à gauche sur téléphone */
+.top{position:sticky;top:0;z-index:5;background:color-mix(in oklch,var(--fond) 88%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--trait)}
+.top .in{position:relative;display:flex;justify-content:center;align-items:center;height:64px}
+.top a.home{display:block;width:158px;overflow:hidden;padding:8px 0}
+.top .cote{position:absolute;top:10px;height:44px;display:flex;align-items:center;gap:8px}
+.top .cote.g{left:24px}.top .cote.d{right:24px}
+.top .nom{font-weight:600}
+svg.logo{display:block;overflow:visible;height:auto;width:100%}
+.logo .l{fill:var(--texte)}.logo .d{fill:var(--point)}
+
+/* bouton, champ, panneau, ligne de liste */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;font:inherit;font-weight:600;color:var(--sur-texte);background:var(--texte);border:0;border-radius:var(--r-m);text-decoration:none;cursor:pointer;transition:transform 120ms var(--pose),background-color 160ms var(--pose)}
+.btn:active{transform:scale(.97)}
+.btn.calme{color:var(--texte);background:var(--panneau)}
+.champ{width:100%;height:56px;padding:0 16px;font:inherit;font-size:16px;color:var(--texte);background:var(--champ);border:1px solid var(--trait);border-radius:var(--r-l);transition:border-color 160ms var(--pose),box-shadow 160ms var(--pose)}
+.champ::placeholder{color:var(--doux)}
+.champ:focus{outline:0;border-color:var(--point);box-shadow:0 0 0 3px color-mix(in oklch,var(--point) 18%,transparent)}
+.pan{position:relative;display:block;overflow:hidden;padding:24px;border-radius:var(--r-l);background:var(--site);color:var(--texte);text-decoration:none}
+.ligne{display:grid;grid-template-columns:24px minmax(0,1fr) auto;column-gap:16px;align-items:center;min-height:64px;padding:0 16px;border-radius:var(--r-m);text-decoration:none}
+.ligne b{display:block;font-weight:600;line-height:24px}
+.ligne small{display:block;font-size:14px;line-height:20px;color:var(--doux)}
+.sec{padding-top:96px}
+.pied{margin-top:96px;padding:32px 0 48px;border-top:1px solid var(--trait);color:var(--doux);font-size:14px;line-height:20px}
+.pied .in{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between}
+
+/* bouton clair / sombre (data-theme-bouton) : l'icône montre où on va */
+.theme{flex:none;width:44px;height:44px;display:grid;place-items:center;margin:0;padding:0;background:none;border:0;border-radius:var(--r-m);color:var(--texte);cursor:pointer;transition:background-color 160ms var(--pose)}
+.theme:active{background:var(--panneau)}
+.theme .soleil,[data-theme=dark] .theme .lune{display:none}[data-theme=dark] .theme .soleil{display:inline}
+.top .cote.d .theme:last-child{margin-right:-10px} /* le trait de l'icône aligné sur la colonne */
+
+@media (hover:hover) and (pointer:fine){
+  .theme:hover{background:var(--panneau)}
+  .btn:hover{background:color-mix(in oklch,var(--texte) 86%,var(--point))}
+  .btn.calme:hover{background:var(--trait)}
+  .champ:hover{border-color:var(--doux)}
+  .ligne:hover{background:var(--panneau)}
+}
+/* téléphone : plus c'est près de la main, plus c'est arrondi */
+@media (max-width:860px){
+  :root{--r-m:14px;--r-l:20px}
+  .top .in{justify-content:flex-start}
+  h1{font-size:56px;line-height:56px}
+  h2{font-size:24px}
+  .lead{font-size:18px}
+  .sec{padding-top:72px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:1ms!important;transition-duration:1ms!important}
+}

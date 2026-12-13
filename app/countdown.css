@@ -1,0 +1,68 @@
+/* Countdown : réglages, info-bulle, barres, teintes du mode sombre (par-dessus marque/thibaud.css) */
+:root{
+  --t1:oklch(92.5% .04 var(--h1)); --t2:oklch(92.5% .045 var(--h2));
+  --f1:oklch(76% .1 var(--h1)); --f2:oklch(76% .11 var(--h2));
+  --blanc:#fff;
+}
+:root[data-theme=dark]{
+  --blanc:oklch(26% .014 262);
+  --t1:oklch(30% .04 var(--h1)); --t2:oklch(30% .05 var(--h2));
+  --f1:oklch(62% .1 var(--h1)); --f2:oklch(62% .11 var(--h2));
+}
+html{scrollbar-width:none}
+html::-webkit-scrollbar{display:none}
+body{min-height:100vh;display:flex;flex-direction:column}
+main.wrap{flex:1;width:100%}
+.pt{color:var(--point)}
+.dec{font-size:.5em;word-spacing:-.1em;letter-spacing:0;font-weight:600}
+.num{font-variant-numeric:tabular-nums}
+.nb,.minuteur,.dec{white-space:nowrap}
+
+/* chiffre qui roule */
+.r{display:inline-block;white-space:pre}
+.r.go{animation:roule 260ms var(--pose)}
+@keyframes roule{from{transform:translateY(.35em);opacity:0}}
+@media (prefers-reduced-motion:reduce){@keyframes roule{from{opacity:0}}}
+
+/* barre de progression : remplie en texte, le point bleu marque où on en est */
+.barre{position:relative;height:8px;border-radius:4px;background:var(--trait)}
+.barre i{position:absolute;inset:0 auto 0 0;border-radius:4px;background:var(--texte);min-width:8px}
+.barre i::after{content:"";position:absolute;right:-6px;top:-4px;width:16px;height:16px;border-radius:50%;background:var(--point);box-shadow:0 0 0 4px var(--bord,var(--fond))}
+
+/* réglages */
+.top .cote.d{right:12px;gap:4px}
+.rg{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:var(--r-m);background:none;color:inherit;cursor:pointer;transition:background-color 160ms var(--pose),transform 120ms var(--pose)}
+.rg:active{transform:scale(.94)}
+.reglages{position:absolute;right:12px;top:72px;width:296px;padding:8px;background:var(--fond);border:1px solid var(--trait);border-radius:var(--r-l);transform-origin:calc(100% - 22px) 0;transition:opacity 220ms var(--pose),transform 220ms var(--pose),visibility 0s}
+.reglages[hidden]{display:block;visibility:hidden;opacity:0;transform:scale(.96) translateY(-4px);transition:opacity 140ms var(--sortie),transform 140ms var(--sortie),visibility 0s 140ms}
+.reglages label{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:48px;padding:0 12px;border-radius:var(--r-m);font-weight:600;cursor:pointer}
+.reglages input[type=checkbox]{appearance:none;-webkit-appearance:none;flex:none;position:relative;width:44px;height:28px;margin:0;border-radius:14px;background:var(--trait);cursor:pointer;transition:background-color 160ms var(--pose)}
+.reglages input[type=checkbox]::after{content:"";position:absolute;left:4px;top:4px;width:20px;height:20px;border-radius:50%;background:var(--blanc);transition:transform 220ms var(--pose),background-color 160ms var(--pose)}
+.reglages input[type=checkbox]:checked{background:var(--texte)}
+.reglages input[type=checkbox]:checked::after{transform:translateX(16px);background:var(--point)}
+.reglages .zone{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:48px;margin:0;padding:0 8px 0 12px;border:0;font-weight:600}
+.reglages .zone legend{float:left;padding:0}
+.reglages .seg{display:flex;gap:4px;padding:4px;border-radius:var(--r-m);background:var(--panneau)}
+.reglages .seg label{position:relative;display:grid;place-items:center;justify-content:center;min-height:36px;width:44px;padding:0;border-radius:var(--r-s);transition:background-color 160ms var(--pose)}
+.reglages .seg input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.reglages .seg label:has(:checked){background:var(--texte);color:var(--fond)}
+.reglages .seg label:has(:focus-visible){outline:2px solid var(--point);outline-offset:2px}
+@media (hover:hover) and (pointer:fine){.reglages .seg label:not(:has(:checked)):hover{background:var(--trait)}.rg:hover,.reglages>label:hover{background:var(--panneau)}}
+
+/* info-bulle d'un jour */
+#bulle{position:fixed;z-index:9;left:0;top:0;pointer-events:none;padding:8px 12px;border-radius:var(--r-s);background:var(--texte);color:var(--fond);font-size:14px;line-height:20px;white-space:nowrap;opacity:0;transition:opacity 120ms var(--pose)}
+#bulle.vu{opacity:1}
+#bulle b{display:block;font-weight:600}
+
+/* légende */
+.legende{display:flex;flex-wrap:wrap;gap:8px 24px;margin:16px 0 0;padding:0;list-style:none;font-size:14px;line-height:20px;color:var(--doux)}
+.legende li{display:flex;align-items:center;gap:8px}
+.legende i{width:12px;height:12px;border-radius:3px}
+.legende .auj{border-radius:50%;background:var(--point)}
+.sans-vac .legende .lv{display:none}
+.legende .e{background:var(--texte)}
+
+h2.petit{font-size:16px;line-height:24px;letter-spacing:0;font-weight:600}
+.pied{margin-top:96px}
+@media (max-width:860px){.pied{margin-top:72px}.top .cote.d{right:8px}.reglages{right:8px;width:min(296px,calc(100vw - 16px))}}
+@media (max-width:359px){.top .nom{display:none}}

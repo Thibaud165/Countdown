@@ -1,66 +1,129 @@
-<!DOCTYPE html>
-<html lang="en">
-    <head>
-        <meta charset="UTF-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>Countdown - Thibaud.site</title>
-        <link rel="icon" type="image/png" href="./favicon.png">
-        <meta name="description" content="Compte à rebours et afficheur de temps avant la fin de l'année scolaire. Affiche également les vacances scolaires (zone a uniquement). Créé par Thibaud Jourdan.">
-        <link rel="stylesheet" href="./styles/desktop-style.css" media="screen and (min-width: 1025px)" />
-        <link rel="stylesheet" href="./styles/tablet-style.css" media="screen and (min-width: 701px) and (max-width: 1124px)" />
-        <link rel="stylesheet" href="./styles/mobile-style.css" media="screen and (max-width: 700px)" />
-        <link rel="stylesheet" href="./styles/progression.css" />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-        <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@300..700&display=swap" rel="stylesheet" />
-    </head>
-    <body>
-        <div class="box">
-            <button class="menu-button" id="menuButton"></button>
-            <div id="menu" class="menu">
-                <div class="Vacance menuSettings">
-                    <h4>Afficher les vacances</h4>
-                    <input type="checkbox" id="buttonVacance" checked />
-                </div>
-                <div class="Theme menuSettings">
-                    <h4>Mode sombre</h4>
-                    <input type="checkbox" id="buttonTheme" />
-                </div>
-                <div class="Timer menuSettings">
-                    <h4>Afficher mois restants</h4>
-                    <input type="checkbox" id="buttonTimer" />
-                </div>
-            </div>
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Countdown, thibaud.site</title>
+<meta name="description" content="Le compte à rebours de l'année scolaire : jours avant l'été et avant les prochaines vacances des zones A, B et C.">
+<meta name="theme-color" content="#f9fafc">
+<link rel="icon" href="marque/logos/favicon.svg">
+<script src="marque/theme.js"></script>
+<link rel="stylesheet" href="marque/thibaud.css?v=20261213">
+<link rel="stylesheet" href="countdown.css">
+<style>
+/* Countdown : sauge + eau. Toute l'année en un calendrier, un mois par ligne (un mois par colonne sur téléphone). */
+:root{--h1:152;--h2:196;--site:var(--t1);--v:oklch(87% .065 var(--h2));--vf:oklch(70% .1 var(--h2))}
+:root[data-theme=dark]{--v:oklch(42% .08 var(--h2));--vf:oklch(64% .12 var(--h2))}
+.hero{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;padding-top:72px;align-items:end}
+.hero .g{grid-column:1/8}
+.nb{white-space:nowrap}
+.minuteur{margin-top:24px;font-size:20px;line-height:28px;color:var(--doux)}
+.stats{grid-column:8/13;margin:0;padding:0;list-style:none}
+.stats li{padding:16px 0;border-top:1px solid var(--trait)}
+.stats li:last-child{padding-bottom:4px}
+.tete{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
+.tete b{font-weight:600}
+.tete .v{font-size:28px;line-height:32px;font-weight:600;white-space:nowrap}
+.stats small{display:block;font-size:14px;line-height:20px;color:var(--doux)}
+.stats .barre{margin:12px 0 4px}
+.pan.cal{margin-top:72px;display:grid;grid-template-columns:136px repeat(31,24px);gap:4px;touch-action:pan-y}
+.cal i{grid-column:calc(var(--d) + 1);grid-row:calc(var(--m) + 2);height:24px;border-radius:6px;background:var(--fond)}
+.cal .passe{background:var(--f1)}
+.cal .vac{background:var(--v)}
+.cal .vac.passe{background:var(--vf)}
+.cal .ete{background:var(--texte)}
+.cal .auj{background:var(--fond);position:relative}
+.cal .auj::after{content:"";position:absolute;inset:6px;border-radius:50%;background:var(--point)}
+.sans-vac .cal .vac{background:var(--fond)}.sans-vac .cal .vac.passe{background:var(--f1)}
+.cal .mois{grid-column:1;grid-row:calc(var(--m) + 2);font-weight:600;line-height:24px}
+.cal .mois.ici{color:var(--point)}
+.cal .jn{grid-column:calc(var(--d) + 1);grid-row:1;font-size:12px;line-height:20px;text-align:center;color:color-mix(in oklch,var(--texte) 62%,var(--t1))}
+.cal .mois u{text-decoration:none}.cal .mois s{display:none;text-decoration:none}
+.legende .p{background:var(--f1)}.legende .a{background:var(--fond);outline:1px solid var(--trait);outline-offset:-1px}.legende .v{background:var(--v)}
+@media (max-width:1103px){.pan.cal{grid-template-columns:minmax(56px,1fr) repeat(31,minmax(0,24px))}.cal i{height:auto;aspect-ratio:1;border-radius:4px}.cal .auj::after{inset:22%}}
+@media (max-width:860px){
+  .hero{display:block;padding-top:40px}
+  .minuteur{margin-top:16px;font-size:18px}
+  .stats{margin-top:40px}
+  .pan.cal{margin-top:40px;padding:16px;grid-template-columns:20px repeat(11,minmax(0,1fr));gap:3px 4px}
+  .cal i{grid-column:calc(var(--m) + 2);grid-row:calc(var(--d) + 1);aspect-ratio:auto;height:14px;border-radius:4px}
+  .cal .auj::after{inset:2px calc(50% - 5px)}
+  .cal .mois{grid-column:calc(var(--m) + 2);grid-row:1;text-align:center;font-size:12px;line-height:20px}
+  .cal .mois u{display:none}.cal .mois s{display:inline}
+  .cal .jn{grid-column:1;grid-row:calc(var(--d) + 1);line-height:14px;text-align:left}
+}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap in">
+<a class="home" href="https://thibaud.site" aria-label="thibaud.site, retour à l'accueil"><svg class="logo" viewBox="0 -92 545 112" aria-hidden="true"></svg></a>
+<span class="cote d"><span class="nom">Countdown</span><button class="theme" type="button" data-theme-bouton aria-label="Passer en mode sombre"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><g class="lune"><path d="M19 14.5A7.5 7.5 0 1 1 9.5 5a6 6 0 0 0 9.5 9.5Z"/><circle class="pt" cx="18" cy="5.5" r="1.5"/></g><g class="soleil"><path d="M12 2.5V5"/><path d="M12 19V21.5"/><path d="M2.5 12H5"/><path d="M19 12H21.5"/><path d="M5.3 5.3L7 7"/><path d="M17 17l1.7 1.7"/><path d="M18.7 5.3L17 7"/><path d="M7 17l-1.7 1.7"/><circle class="pt" cx="12" cy="12" r="3.6"/></g></svg></button><button class="rg" id="rg" aria-label="Réglages" aria-expanded="false" aria-controls="reglages"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8H6.5"/><path d="M11.5 8H20"/><path d="M9 5.5a2.5 2.5 0 1 0 0 5a2.5 2.5 0 1 0 0-5Z"/><path d="M4 16H12.5"/><path d="M17.5 16H20"/><circle class="pt" cx="15" cy="16" r="2.3"/></svg></button></span>
+<div class="reglages" id="reglages" hidden>
+<fieldset class="zone"><legend>Zone</legend><span class="seg"><label>A<input type="radio" name="zone" value="A"></label><label>B<input type="radio" name="zone" value="B"></label><label>C<input type="radio" name="zone" value="C"></label></span></fieldset>
+<label>Afficher les vacances<input type="checkbox" name="vacances"></label>
+<label>Compter en mois<input type="checkbox" name="mois"></label>
+</div>
+</div></div>
 
-            <h1 class="titre">Countdown</h1>
-            <h4>Plus que <span id="compteurJours" class="coloredText">0</span> jours avant l'été <span class="sous-texte">(sur <span id="compteurJoursTotal">0</span>)</span></h4>
-            <h4>Les vacances <span id="nomVacance"></span> commencent dans <span id="compteurJoursVacance" class="coloredText">0</span> jours</h4>
-            <h4 id="timer" class="coloredText" style="display: none">00m : 00j : 00h : 00m : 00s</h4>
-            <h4 id="timerDay" class="coloredText" style="display: block">00j : 00h : 00m : 00s</h4>
 
-            <div class="progressions">
-                <div class="progression">
-                    <div class="progression-titre">
-                        <span>Année scolaire accomplie à</span>
-                        <span id="pourcentAnnee" class="coloredText">0<span class="decimales">,0000 %</span></span>
-                    </div>
-                    <div class="barre"><div id="barreAnnee" class="barre-remplie"></div></div>
-                </div>
-                <div class="progression" id="blocPeriode">
-                    <div class="progression-titre">
-                        <span id="labelPeriode"></span>
-                        <span id="pourcentPeriode" class="coloredText">0<span class="decimales">,0000 %</span></span>
-                    </div>
-                    <div class="barre"><div id="barrePeriode" class="barre-remplie"></div></div>
-                    <p id="detailPeriode" class="progression-detail"></p>
-                </div>
-            </div>
+<main class="wrap">
+<section class="hero">
+<div class="g">
+<h1>L'été dans<br><span class="nb"><span class="num" id="restant"></span> jours<span class="pt">.</span></span></h1>
+<p class="minuteur num" id="minuteur"></p>
+</div>
+<ul class="stats">
+<li><div class="tete"><b id="vacNom"></b><span class="v num" id="vacN"></span></div><small id="vacQuand"></small></li>
+<li><div class="tete"><b id="perNom"></b><span class="v num" id="pPer"></span></div><div class="barre"><i id="bPer"></i></div></li>
+<li><div class="tete"><b>Année scolaire</b><span class="v num" id="pAnnee"></span></div><div class="barre"><i id="bAnnee"></i></div></li>
+</ul>
+</section>
 
-            <div id="box-case"></div>
-        </div>
-        <script src="script/case.js" defer></script>
-        <script src="script/menu.js" defer></script>
-        <script src="script/timer.js" defer></script>
-        <script src="script/progression.js" defer></script>
-    </body>
+<section>
+<div class="pan cal" id="cal" aria-label="Calendrier de l'année scolaire"></div>
+<ul class="legende"><li><i class="p"></i>Passé</li><li><i class="auj"></i>Aujourd'hui</li><li><i class="a"></i>À venir</li><li class="lv"><i class="v"></i>Vacances</li><li><i class="e"></i>Été</li></ul>
+</section>
+</main>
+
+<footer class="pied"><div class="wrap in"><span>Un outil <a href="https://thibaud.site">thibaud.site</a></span><span>Vacances scolaires de la zone <span id="zoneTxt">A</span></span><a href="mailto:contact@thibaud.site">contact@thibaud.site</a></div></footer>
+<script src="marque/thibaud.js"></script>
+<script src="countdown.js"></script>
+<script>
+const $ = (id) => document.getElementById(id);
+const zone = $("cal");
+const MOIS = ["Septembre", "Octobre", "Novembre", "Décembre", "Janvier", "Février", "Mars", "Avril", "Mai", "Juin", "Juillet"];
+function rendu() {
+  const e = etat();
+  const moisIci = (e.now.getFullYear() - depart.getFullYear()) * 12 + e.now.getMonth() - depart.getMonth();
+  let h = MOIS.map((m, k) => `<span class="mois${k === moisIci ? " ici" : ""}" style="--m:${k}"><u>${m}</u><s>${m[0]}</s></span>`).join("");
+  for (let j = 1; j <= 31; j++) h += `<span class="jn num" style="--d:${j}">${j}</span>`;
+  for (let n = 1; n <= TOTAL + 1; n++) {
+    const dt = dateDu(n);
+    const m = (dt.getFullYear() - depart.getFullYear()) * 12 + dt.getMonth() - depart.getMonth();
+    h += `<i data-j="${n}" class="${classesJour(n, e)}" style="--m:${m};--d:${dt.getDate()}"></i>`;
+  }
+  zone.innerHTML = h;
+  $("vacNom").textContent = `Vacances ${e.prochaine[2]}`;
+  $("vacQuand").textContent = maj(dateLongue(e.prochaine[0]));
+  $("perNom").textContent = e.periode && e.periode.type === "vacances" ? "Vacances en cours" : "Période en cours";
+  tic();
+}
+let jourRendu = 0;
+function tic() {
+  const e = etat();
+  if (jourRendu && jourRendu !== e.jour) { jourRendu = e.jour; return rendu(); } // minuit est passé : on redessine le calendrier
+  jourRendu = e.jour;
+  roule($("restant"), String(e.restant));
+  $("vacN").textContent = "dans " + pluriel(e.joursVac, "jour");
+  roule($("minuteur"), minuteur(e.t, reglages.mois));
+  $("pAnnee").innerHTML = pct(e.pAnnee);
+  $("pPer").innerHTML = pct(e.pPeriode);
+  $("bAnnee").style.width = e.pAnnee + "%";
+  $("bPer").style.width = e.pPeriode + "%";
+}
+rendu();
+setInterval(tic, 1000);
+bulleSur(zone);
+</script>
+</body>
 </html>
